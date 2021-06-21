@@ -1,6 +1,14 @@
 import { useService } from 'aidbox-react/src/hooks/service';
 import { getAllFHIRResources, getFHIRResource, saveFHIRResource } from 'aidbox-react/src/services/fhir';
-import { Bundle, Mapping, Parameters, Patient, Questionnaire, QuestionnaireResponse } from 'shared/src/contrib/aidbox';
+import {
+    Bundle,
+    Mapping,
+    Parameters,
+    Patient,
+    Questionnaire,
+    QuestionnaireResponse,
+    Reference,
+} from 'shared/src/contrib/aidbox';
 import { service, sequenceMap } from 'aidbox-react/src/services/service';
 import { isSuccess, notAsked, RemoteData, loading, success } from 'aidbox-react/src/libs/remoteData';
 import React, { useCallback, useEffect, useState } from 'react';
@@ -135,7 +143,7 @@ export function useMain(questionnaireId: string) {
     }, [patientRD, questionnaireRD, loadQuestionnaireResponse]);
 
     // MappingList
-    const [mappingList, setMappingList] = useState<Mapping[]>([]);
+    const [mappingList, setMappingList] = useState<Reference<Mapping>[]>([]);
 
     // Active mapping id
     const [activeMappingId, setActiveMappingId_] = useState<string | undefined>();
