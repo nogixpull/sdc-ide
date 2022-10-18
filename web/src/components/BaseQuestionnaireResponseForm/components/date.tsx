@@ -6,7 +6,7 @@ import { QuestionItemProps, useQuestionnaireResponseFormContext } from "sdc-qrf/
 export function QuestionDate({ parentPath, questionItem }: QuestionItemProps) {
     const qrfContext = useQuestionnaireResponseFormContext();
     const { linkId, text, readOnly, hidden } = questionItem;
-    const fieldPath = [...parentPath, linkId, 0, 'value', 'string'];
+    const fieldPath = [...parentPath, linkId, 0, 'value', 'date'];
     const fieldName = fieldPath.join('.');
 
     return (
